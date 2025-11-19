@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Menu Dinamico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Editor de Menu Dinamico</h1>
+            <p class="description">Construye y modifica tu menu completamente desde datos. Todas las opciones se generan dinamicamente desde JSON.</p>
+        </header>
+
+        <div class="app-layout">
+            <!-- Panel de edicion -->
+            <div class="editor-panel">
+                <h2>Editor del Menu</h2>
+                
+                <div class="controls">
+                    <button id="btnAddItem" class="btn btn-primary">+ Añadir Elemento Principal</button>
+                    <button id="btnExportJSON" class="btn btn-secondary">Exportar JSON</button>
+                    <button id="btnReset" class="btn btn-danger">Restablecer</button>
+                </div>
+
+                <div class="form-container">
+                    <h3>Editar Elemento</h3>
+                    <form id="menuItemForm">
+                        <div class="form-group">
+                            <label for="itemId">ID:</label>
+                            <input type="text" id="itemId" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemText">Texto:</label>
+                            <input type="text" id="itemText" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="itemUrl">URL:</label>
+                            <input type="text" id="itemUrl" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                            <button type="button" id="btnDelete" class="btn btn-danger">Eliminar</button>
+                            <button type="button" id="btnAddSubmenu" class="btn btn-secondary">+ Añadir Submenu</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="json-editor">
+                    <h3>Editor JSON Directo</h3>
+                    <textarea id="jsonEditor" placeholder='Ejemplo: [{"id":1,"texto":"Inicio","url":"#inicio","submenu":null}]'></textarea>
+                    <button id="btnUpdateFromJSON" class="btn btn-primary">Actualizar desde JSON</button>
+                </div>
+            </div>
+
+            <!-- Vista previa del menu -->
+            <div class="preview-panel">
+                <h2>Vista Previa del Menu</h2>
+                <div class="menu-container">
+                    <ul class="menu" id="mainMenu"></ul>
+                </div>
+
+                <div class="data-display">
+                    <h3>Estructura de Datos Actual</h3>
+                    <pre id="jsonData"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

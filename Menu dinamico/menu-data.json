@@ -1,0 +1,53 @@
+[
+    {
+        "id": 1,
+        "texto": "Inicio",
+        "url": "#inicio",
+        "submenu": null
+    },
+    {
+        "id": 2,
+        "texto": "Productos",
+        "url": "#productos",
+        "submenu": [
+            {
+                "id": 21,
+                "texto": "Electronicos",
+                "url": "#electronicos",
+                "submenu": [
+                    {
+                        "id": 211,
+                        "texto": "Telefonos",
+                        "url": "#telefonos",
+                        "submenu": null
+                    },
+                    {
+                        "id": 212,
+                        "texto": "Laptops",
+                        "url": "#laptops",
+                        "submenu": null
+                    }
+                ]
+            },
+            {
+                "id": 22,
+                "texto": "Hogar",
+                "url": "#hogar",
+                "submenu": null
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "texto": "Servicios",
+        "url": "#servicios",
+        "submenu": [
+            {
+                "id": 31,
+                "texto": "Consultoria",
+                "url": "#consultoria",
+                "submenu": null
+            }
+        ]
+    }
+]

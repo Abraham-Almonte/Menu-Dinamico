@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f5f7fa;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h1 {
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.description {
+    color: #7f8c8d;
+    max-width: 600px;
+    margin: 0 auto 30px;
+}
+
+.app-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 1024px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/*Estilos del panel de edicion */
+.editor-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.editor-panel h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #7f8c8d;
+}
+
+.btn-danger {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c0392b;
+}
+
+/*Estilos del formulario*/
+.form-container {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+.form-container h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #2c3e50;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+/*Editor JSON*/
+.json-editor {
+    margin-top: 25px;
+}
+
+.json-editor h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+#jsonEditor {
+    width: 100%;
+    height: 200px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    resize: vertical;
+    margin-bottom: 10px;
+}
+
+#jsonEditor:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+}
+
+/*Estilos del panel de vista previa */
+.preview-panel {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.preview-panel h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+/*Estilos del menu*/
+.menu-container {
+    background-color: white;
+    border: 2px dashed #bdc3c7;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu-item {
+    border-bottom: 1px solid #eee;
+    position: relative;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #2c3e50;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.menu-link:hover {
+    background-color: #f8f9fa;
+    color: #3498db;
+}
+
+.menu-link.editable {
+    background-color: #e8f4fc;
+}
+
+.menu-link.editable:hover {
+    background-color: #d4eaf7;
+}
+
+.menu-link.has-submenu::after {
+    content: ">";
+    font-size: 14px;
+    transition: transform 0.3s ease;
+}
+
+.menu-link.has-submenu.open::after {
+    transform: rotate(90deg);
+}
+
+.submenu {
+    list-style: none;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    background-color: #f8f9fa;
+}
+
+.submenu.open {
+    max-height: 500px;
+}
+
+.submenu-item {
+    border-bottom: 1px solid #eaeaea;
+}
+
+.submenu-item:last-child {
+    border-bottom: none;
+}
+
+.submenu-link {
+    display: block;
+    padding: 12px 20px 12px 40px;
+    color: #34495e;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.submenu-link:hover {
+    background-color: #eef2f7;
+    color: #3498db;
+}
+
+.submenu-link.editable {
+    background-color: #e8f4fc;
+}
+
+.submenu-link.has-submenu::after {
+    content: "›";
+    float: right;
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.submenu-link.has-submenu.open::after {
+    transform: rotate(90deg);
+}
+
+.submenu .submenu {
+    background-color: #f1f3f5;
+}
+
+.submenu .submenu .submenu-link {
+    padding-left: 60px;
+}
+
+/*Data display*/
+.data-display {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+}
+
+.data-display h3 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+pre {
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;
+    font-size: 14px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/*Mensajes de estado */
+.message {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+/*Responsive*/
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .app-layout {
+        gap: 20px;
+    }
+    
+    .editor-panel, .preview-panel {
+        padding: 15px;
+    }
+    
+    .menu-link {
+        padding: 12px 15px;
+    }
+    
+    .submenu-link {
+        padding: 10px 15px 10px 30px;
+    }
+    
+    .submenu .submenu .submenu-link {
+        padding-left: 45px;
+    }
+    
+    .controls, .form-actions {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
